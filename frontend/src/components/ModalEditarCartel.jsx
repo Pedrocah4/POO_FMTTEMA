@@ -39,6 +39,15 @@ export default function ModalEditarCartel({ atleta, isOpen, onClose, onSuccess }
     }
   }, [atleta, isOpen]);
 
+  useEffect(() => {
+    if (!isOpen || loading) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, loading, onClose]);
+
   if (!isOpen || !atleta) return null;
 
   const handleSubmit = async (e) => {
@@ -80,9 +89,9 @@ export default function ModalEditarCartel({ atleta, isOpen, onClose, onSuccess }
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
       <div 
-        className="bg-white rounded-2xl shadow-2xl border border-slate-200/90 w-full max-w-lg overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-200"
+        className="bg-white rounded-2xl shadow-2xl border border-slate-200/90 w-full max-w-lg overflow-hidden animate-zoom-in"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
@@ -91,7 +100,7 @@ export default function ModalEditarCartel({ atleta, isOpen, onClose, onSuccess }
         <div className="bg-gradient-to-r from-fmt-blue to-slate-900 px-6 py-5 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-white/10 rounded-xl border border-white/15">
-              <Trophy className="w-6 h-6 text-yellow-400" />
+              <Trophy className="w-6 h-6 text-yellow-400" aria-hidden="true" />
             </div>
             <div>
               <h3 id="modal-title" className="font-heading font-bold text-lg leading-tight">
@@ -103,11 +112,13 @@ export default function ModalEditarCartel({ atleta, isOpen, onClose, onSuccess }
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             disabled={loading}
-            className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+            aria-label="Fechar modal"
+            className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -183,11 +194,12 @@ export default function ModalEditarCartel({ atleta, isOpen, onClose, onSuccess }
                 <input
                   type="number"
                   id="vitorias"
+                  inputMode="numeric"
                   min="0"
                   value={vitorias}
                   onChange={(e) => setVitorias(Math.max(0, parseInt(e.target.value) || 0))}
                   disabled={loading}
-                  className="w-full px-3 py-2 bg-white border border-emerald-300 rounded-lg text-center text-base font-heading font-extrabold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
+                  className="w-full px-3 py-2 bg-white border border-emerald-300 rounded-lg text-center text-base font-heading font-extrabold text-emerald-700 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 shadow-sm"
                   required
                 />
               </div>
@@ -200,11 +212,12 @@ export default function ModalEditarCartel({ atleta, isOpen, onClose, onSuccess }
                 <input
                   type="number"
                   id="derrotas"
+                  inputMode="numeric"
                   min="0"
                   value={derrotas}
                   onChange={(e) => setDerrotas(Math.max(0, parseInt(e.target.value) || 0))}
                   disabled={loading}
-                  className="w-full px-3 py-2 bg-white border border-red-300 rounded-lg text-center text-base font-heading font-extrabold text-fmt-red focus:outline-none focus:ring-2 focus:ring-fmt-red shadow-sm"
+                  className="w-full px-3 py-2 bg-white border border-red-300 rounded-lg text-center text-base font-heading font-extrabold text-fmt-red tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-red shadow-sm"
                   required
                 />
               </div>
@@ -217,17 +230,18 @@ export default function ModalEditarCartel({ atleta, isOpen, onClose, onSuccess }
                 <input
                   type="number"
                   id="empates"
+                  inputMode="numeric"
                   min="0"
                   value={empates}
                   onChange={(e) => setEmpates(Math.max(0, parseInt(e.target.value) || 0))}
                   disabled={loading}
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-center text-base font-heading font-extrabold text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400 shadow-sm"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-center text-base font-heading font-extrabold text-slate-700 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 shadow-sm"
                   required
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-between mt-3 pt-2 text-[11px] text-slate-500">
+            <div className="flex items-center justify-between mt-3 pt-2 text-[11px] text-slate-500 tabular-nums">
               <span>Total de Lutas: <strong className="text-slate-800">{Number(vitorias) + Number(derrotas) + Number(empates)}</strong></span>
               <span>Aproveitamento: <strong className="text-slate-800">
                 {Number(vitorias) + Number(derrotas) + Number(empates) > 0
@@ -243,23 +257,23 @@ export default function ModalEditarCartel({ atleta, isOpen, onClose, onSuccess }
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100 transition-colors"
+              className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-100 transition-colors cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={loading || sucesso}
-              className="px-5 py-2.5 rounded-xl bg-fmt-blue hover:bg-fmt-blue-hover text-white font-semibold text-xs transition-all shadow-md hover:shadow-lg flex items-center gap-2 disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-fmt-blue hover:bg-fmt-blue-hover text-white font-semibold text-xs transition-colors shadow-md hover:shadow-lg flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Salvando...</span>
+                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                  <span>Salvando…</span>
                 </>
               ) : (
                 <>
-                  <CheckCircle2 className="w-4 h-4" />
+                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                   <span>Salvar Alterações</span>
                 </>
               )}

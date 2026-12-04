@@ -14,6 +14,8 @@ export default function FmttemaLogo({ size = 'md', showText = true, light = fals
       <img
         src={logoImg}
         alt="Escudo Oficial FMTTEMA"
+        width={48}
+        height={48}
         className={`${sizeClasses[size] || 'w-12 h-12'} rounded-full object-cover shrink-0 drop-shadow-sm select-none`}
       />
 

@@ -106,7 +106,7 @@ export default function TabelaRankingEstadual() {
         rowClass:
           'bg-gradient-to-r from-amber-50/95 via-yellow-50/70 to-white hover:from-amber-100/80 border-l-4 border-l-amber-400',
         badgeClass:
-          'bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 border border-amber-300 shadow-xs',
+          'bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 border border-amber-300 shadow-sm',
         cardClass:
           'bg-gradient-to-b from-amber-50 via-white to-amber-50/40 border-2 border-amber-400 shadow-md ring-2 ring-amber-300/40',
         pillClass: 'bg-amber-400/20 text-amber-900 border-amber-400/50',
@@ -120,7 +120,7 @@ export default function TabelaRankingEstadual() {
         rowClass:
           'bg-gradient-to-r from-slate-100/95 via-slate-50/70 to-white hover:from-slate-200/70 border-l-4 border-l-slate-400',
         badgeClass:
-          'bg-gradient-to-br from-slate-300 to-slate-400 text-slate-900 border border-slate-300 shadow-xs',
+          'bg-gradient-to-br from-slate-300 to-slate-400 text-slate-900 border border-slate-300 shadow-sm',
         cardClass:
           'bg-gradient-to-b from-slate-100 via-white to-slate-50/50 border-2 border-slate-300 shadow-sm',
         pillClass: 'bg-slate-200 text-slate-800 border-slate-300',
@@ -134,7 +134,7 @@ export default function TabelaRankingEstadual() {
         rowClass:
           'bg-gradient-to-r from-orange-50/90 via-amber-50/40 to-white hover:from-orange-100/70 border-l-4 border-l-amber-600',
         badgeClass:
-          'bg-gradient-to-br from-amber-600 to-orange-700 text-white border border-amber-600 shadow-xs',
+          'bg-gradient-to-br from-amber-600 to-orange-700 text-white border border-amber-600 shadow-sm',
         cardClass:
           'bg-gradient-to-b from-orange-50/80 via-white to-orange-50/30 border-2 border-amber-600/60 shadow-sm',
         pillClass: 'bg-orange-100 text-orange-900 border-orange-300',
@@ -416,7 +416,7 @@ export default function TabelaRankingEstadual() {
           </div>
 
           {/* Tabela Dinâmica Completa de Ranking */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs">
+          <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
             <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
               <thead className="bg-fmt-blue text-white uppercase font-heading font-bold text-[11px] tracking-wider">
                 <tr>
@@ -446,7 +446,7 @@ export default function TabelaRankingEstadual() {
                       <td className="px-4 py-3.5 whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`w-7 h-7 rounded-lg inline-flex items-center justify-center font-heading font-black text-xs ${estilo.badgeClass}`}
+                            className={`w-7 h-7 rounded-lg inline-flex items-center justify-center font-heading font-black text-xs tabular-nums ${estilo.badgeClass}`}
                           >
                             {pos}º
                           </span>
@@ -503,7 +503,7 @@ export default function TabelaRankingEstadual() {
                       </td>
 
                       {/* Coluna 6: Cartel */}
-                      <td className="px-4 py-3.5 text-center whitespace-nowrap font-mono">
+                      <td className="px-4 py-3.5 text-center whitespace-nowrap font-mono tabular-nums">
                         <span className="font-bold text-emerald-700">{atleta.vitorias}V</span>
                         <span className="text-slate-300 mx-1">/</span>
                         <span className="font-bold text-rose-600">{atleta.derrotas}D</span>
@@ -517,13 +517,13 @@ export default function TabelaRankingEstadual() {
                       {/* Coluna 7: Total de Vitórias */}
                       <td className="px-4 py-3.5 text-center whitespace-nowrap">
                         <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-heading font-extrabold text-xs ${
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-heading font-extrabold text-xs tabular-nums ${
                             abaAtiva === 'VOLUME'
-                              ? 'bg-fmt-blue text-white shadow-xs'
+                              ? 'bg-fmt-blue text-white shadow-sm'
                               : 'bg-slate-100 text-slate-800'
                           }`}
                         >
-                          <Swords className="w-3.5 h-3.5" />
+                          <Swords className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>{atleta.vitorias}</span>
                         </span>
                       </td>
@@ -532,9 +532,9 @@ export default function TabelaRankingEstadual() {
                       <td className="px-4 py-3.5 text-right whitespace-nowrap">
                         <div className="inline-flex flex-col items-end">
                           <span
-                            className={`font-heading font-extrabold text-xs sm:text-sm px-2.5 py-0.5 rounded-lg ${
+                            className={`font-heading font-extrabold text-xs sm:text-sm px-2.5 py-0.5 rounded-lg tabular-nums ${
                               abaAtiva === 'EFICIENCIA'
-                                ? 'bg-emerald-600 text-white shadow-xs'
+                                ? 'bg-emerald-600 text-white shadow-sm'
                                 : 'text-emerald-700 bg-emerald-50 border border-emerald-200'
                             }`}
                           >

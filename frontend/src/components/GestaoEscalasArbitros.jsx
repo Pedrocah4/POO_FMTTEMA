@@ -141,28 +141,32 @@ export default function GestaoEscalasArbitros() {
           </button>
 
           <button
+            type="button"
             onClick={() => eventoSelecionado && carregarEscalasEvento(eventoSelecionado)}
             disabled={carregandoEscalas}
+            aria-label="Atualizar lista de escalas"
             className="p-2 text-slate-500 hover:text-slate-800 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer"
             title="Atualizar lista"
           >
-            <RefreshCw className={`w-4 h-4 ${carregandoEscalas ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${carregandoEscalas ? 'animate-spin' : ''}`} aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {feedback && (
         <div
-          className={`p-4 mb-6 rounded-lg text-xs sm:text-sm flex items-center gap-2.5 ${
+          role="status"
+          aria-live="polite"
+          className={`p-4 mb-6 rounded-lg text-xs sm:text-sm flex items-center gap-2.5 animate-fade-in ${
             feedback.tipo === 'sucesso'
               ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
               : 'bg-red-50 border border-red-200 text-red-800'
           }`}
         >
           {feedback.tipo === 'sucesso' ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
           ) : (
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" aria-hidden="true" />
           )}
           <span>{feedback.mensagem}</span>
         </div>
@@ -278,7 +282,7 @@ export default function GestaoEscalasArbitros() {
 
       {/* Modal de Convocação */}
       {modalAberto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 animate-fade-in">
           <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 text-left border border-slate-200">
             <h3 className="font-heading font-extrabold text-lg text-fmt-blue mb-1">
               Convocar Árbitro Oficial

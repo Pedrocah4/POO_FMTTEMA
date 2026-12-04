@@ -218,7 +218,7 @@ export default function PainelInscricoesTorneio() {
       
       {/* 1. COMPROVANTE OFICIAL DE INSCRIÇÃO (Renderizado após sucesso) */}
       {comprovante && (
-        <div className="bg-white rounded-2xl border-2 border-emerald-500 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        <div className="bg-white rounded-2xl border-2 border-emerald-500 shadow-xl overflow-hidden animate-zoom-in">
           <div className="bg-gradient-to-r from-emerald-600 to-teal-700 px-6 py-5 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-white/20 rounded-xl backdrop-blur-sm">

@@ -167,12 +167,12 @@ export default function PainelDashboardAnalitico() {
               <DollarSign className="w-5 h-5" />
             </div>
           </div>
-          <div className="text-2xl font-heading font-extrabold text-slate-900 tracking-tight">
+          <div className="text-2xl font-heading font-extrabold text-slate-900 tracking-tight tabular-nums">
             {formatarMoeda(resumo.receitaTotal)}
           </div>
-          <div className="flex items-center justify-between text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
+          <div className="flex items-center justify-between text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100 tabular-nums">
             <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
-              <TrendingUp className="w-3.5 h-3.5" />
+              <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
               Saldo: {formatarMoeda(resumo.saldoLiquido)}
             </span>
             <span className="text-[11px] text-slate-400">
@@ -182,20 +182,20 @@ export default function PainelDashboardAnalitico() {
         </div>
 
         {/* Card 2: Total de Atletas */}
-        <div className="bg-white rounded-xl border border-slate-200/90 shadow-sm p-5 hover:border-blue-300 transition group">
+        <div className="bg-white rounded-xl border border-slate-200/90 shadow-sm p-5 hover:border-blue-300 transition-colors group">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[11px] font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
               Atletas Filiados
             </span>
-            <div className="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 group-hover:scale-105 transition">
-              <Users className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 group-hover:scale-105 transition-transform">
+              <Users className="w-5 h-5" aria-hidden="true" />
             </div>
           </div>
-          <div className="text-2xl font-heading font-extrabold text-slate-900 tracking-tight">
+          <div className="text-2xl font-heading font-extrabold text-slate-900 tracking-tight tabular-nums">
             {resumo.totalAtletas || 0}
             <span className="text-xs font-normal text-slate-400 ml-1.5">competidores</span>
           </div>
-          <div className="flex items-center justify-between text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
+          <div className="flex items-center justify-between text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100 tabular-nums">
             <span className="text-emerald-700 font-semibold">
               {resumo.atletasAtivos || 0} ativos
             </span>
@@ -206,20 +206,20 @@ export default function PainelDashboardAnalitico() {
         </div>
 
         {/* Card 3: Academias Filiadas */}
-        <div className="bg-white rounded-xl border border-slate-200/90 shadow-sm p-5 hover:border-indigo-300 transition group">
+        <div className="bg-white rounded-xl border border-slate-200/90 shadow-sm p-5 hover:border-indigo-300 transition-colors group">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
               Academias & CTs
             </span>
-            <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:scale-105 transition">
-              <Building2 className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:scale-105 transition-transform">
+              <Building2 className="w-5 h-5" aria-hidden="true" />
             </div>
           </div>
-          <div className="text-2xl font-heading font-extrabold text-slate-900 tracking-tight">
+          <div className="text-2xl font-heading font-extrabold text-slate-900 tracking-tight tabular-nums">
             {resumo.totalAcademias || 0}
             <span className="text-xs font-normal text-slate-400 ml-1.5">entidades</span>
           </div>
-          <div className="flex items-center justify-between text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">
+          <div className="flex items-center justify-between text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100 tabular-nums">
             <span className="text-emerald-700 font-semibold">
               {resumo.academiasAtivas || 0} ativas
             </span>
@@ -230,26 +230,26 @@ export default function PainelDashboardAnalitico() {
         </div>
 
         {/* Card 4: Taxa de Adimplência */}
-        <div className="bg-white rounded-xl border border-slate-200/90 shadow-sm p-5 hover:border-amber-300 transition group">
+        <div className="bg-white rounded-xl border border-slate-200/90 shadow-sm p-5 hover:border-amber-300 transition-colors group">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
               Adimplência Geral
             </span>
-            <div className="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 group-hover:scale-105 transition">
-              <CheckCircle2 className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 group-hover:scale-105 transition-transform">
+              <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
             </div>
           </div>
-          <div className="text-2xl font-heading font-extrabold text-slate-900 tracking-tight">
+          <div className="text-2xl font-heading font-extrabold text-slate-900 tracking-tight tabular-nums">
             {resumo.taxaAdimplencia !== undefined ? `${resumo.taxaAdimplencia}%` : '100%'}
           </div>
           {/* Barra de progresso visual */}
           <div className="w-full bg-slate-100 rounded-full h-1.5 mt-2 overflow-hidden">
             <div
-              className="bg-emerald-500 h-1.5 rounded-full transition-all duration-500"
+              className="bg-emerald-500 h-1.5 rounded-full transition-[width] duration-500"
               style={{ width: `${Math.min(100, Math.max(0, resumo.taxaAdimplencia || 0))}%` }}
             ></div>
           </div>
-          <div className="flex items-center justify-between text-[11px] text-slate-500 mt-2">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 mt-2 tabular-nums">
             <span className="text-emerald-700 font-medium">{resumo.atletasAdimplentes || 0} em dia</span>
             <span className="text-amber-600 font-medium">{resumo.atletasInadimplentes || 0} pendentes</span>
           </div>
@@ -257,10 +257,10 @@ export default function PainelDashboardAnalitico() {
       </div>
 
       {/* Faixa Complementar de Indicadores Operacionais */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 tabular-nums">
         <div className="p-3 bg-white border border-slate-200/90 rounded-lg shadow-sm flex items-center gap-3">
           <div className="w-8 h-8 rounded-md bg-slate-100 flex items-center justify-center text-slate-700 shrink-0">
-            <Scale className="w-4 h-4" />
+            <Scale className="w-4 h-4" aria-hidden="true" />
           </div>
           <div>
             <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Árbitros</span>
@@ -270,7 +270,7 @@ export default function PainelDashboardAnalitico() {
 
         <div className="p-3 bg-white border border-slate-200/90 rounded-lg shadow-sm flex items-center gap-3">
           <div className="w-8 h-8 rounded-md bg-slate-100 flex items-center justify-center text-slate-700 shrink-0">
-            <Calendar className="w-4 h-4" />
+            <Calendar className="w-4 h-4" aria-hidden="true" />
           </div>
           <div>
             <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Eventos 2026</span>
@@ -282,7 +282,7 @@ export default function PainelDashboardAnalitico() {
 
         <div className="p-3 bg-white border border-slate-200/90 rounded-lg shadow-sm flex items-center gap-3">
           <div className="w-8 h-8 rounded-md bg-slate-100 flex items-center justify-center text-slate-700 shrink-0">
-            <Award className="w-4 h-4" />
+            <Award className="w-4 h-4" aria-hidden="true" />
           </div>
           <div>
             <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Inscrições</span>
@@ -292,7 +292,7 @@ export default function PainelDashboardAnalitico() {
 
         <div className="p-3 bg-white border border-slate-200/90 rounded-lg shadow-sm flex items-center gap-3">
           <div className="w-8 h-8 rounded-md bg-slate-100 flex items-center justify-center text-slate-700 shrink-0">
-            <ShieldCheck className="w-4 h-4 text-fmt-blue" />
+            <ShieldCheck className="w-4 h-4 text-fmt-blue" aria-hidden="true" />
           </div>
           <div>
             <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Anuidades Atletas</span>

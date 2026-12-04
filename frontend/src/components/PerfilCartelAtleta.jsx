@@ -252,14 +252,14 @@ export default function PerfilCartelAtleta() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">
-                  <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold tabular-nums">
+                  <TrendingUp className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                   <span>{taxaVitoria}% Aproveitamento</span>
                 </div>
               </div>
 
               {/* Cards dos Contadores: Vitórias / Derrotas / Empates */}
-              <div className="grid grid-cols-3 gap-4 mb-6">
+              <div className="grid grid-cols-3 gap-4 mb-6 tabular-nums">
                 
                 {/* Vitórias */}
                 <div className="bg-white border-2 border-emerald-500/30 rounded-xl p-4 text-center shadow-sm relative overflow-hidden group hover:border-emerald-500 transition-colors">
@@ -419,7 +419,7 @@ export default function PerfilCartelAtleta() {
                     <span className="font-heading font-bold text-sm text-slate-800 block truncate">
                       {atl.nome}
                     </span>
-                    <div className="flex items-center gap-2 mt-1">
+                    <div className="flex items-center gap-2 mt-1 tabular-nums">
                       <span className="text-[11px] font-mono text-emerald-700 font-bold">
                         {atl.vitorias || 0}W
                       </span>

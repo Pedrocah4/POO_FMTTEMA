@@ -238,15 +238,15 @@ export default function ArvoreTorneio({ eventoIdInicial = null }) {
 
       {/* Alertas de Sucesso ou Erro */}
       {sucessoMsg && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-3 text-emerald-800 text-xs font-semibold animate-in fade-in">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+        <div role="status" aria-live="polite" className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-3 text-emerald-800 text-xs font-semibold animate-fade-in">
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
           <span>{sucessoMsg}</span>
         </div>
       )}
 
       {erro && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3 text-red-700 text-xs">
-          <ShieldAlert className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+        <div role="alert" className="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3 text-red-700 text-xs">
+          <ShieldAlert className="w-5 h-5 text-red-500 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
             <strong className="block font-bold">Aviso no Chaveamento:</strong>
             <span>{erro}</span>
@@ -458,7 +458,7 @@ export default function ArvoreTorneio({ eventoIdInicial = null }) {
                               {/* Corner Vermelho (Lutador 1) */}
                               <div className={`flex items-center justify-between p-2 rounded-lg border mb-2 transition-all ${
                                 vermelhoEhVencedor
-                                  ? 'bg-emerald-50 border-emerald-400 font-bold shadow-xs'
+                                  ? 'bg-emerald-50 border-emerald-400 font-bold shadow-sm'
                                   : isFinalizada
                                   ? 'bg-slate-50 border-slate-200 opacity-60'
                                   : 'bg-red-50/60 border-red-200/80'
@@ -496,7 +496,7 @@ export default function ArvoreTorneio({ eventoIdInicial = null }) {
                               {/* Corner Azul (Lutador 2) */}
                               <div className={`flex items-center justify-between p-2 rounded-lg border transition-all ${
                                 azulEhVencedor
-                                  ? 'bg-emerald-50 border-emerald-400 font-bold shadow-xs'
+                                  ? 'bg-emerald-50 border-emerald-400 font-bold shadow-sm'
                                   : isFinalizada
                                   ? 'bg-slate-50 border-slate-200 opacity-60'
                                   : 'bg-blue-50/60 border-blue-200/80'
@@ -538,7 +538,7 @@ export default function ArvoreTorneio({ eventoIdInicial = null }) {
                                     <button
                                       type="button"
                                       onClick={() => handleAbrirSumula(confrontoPersistido)}
-                                      className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-fmt-blue hover:bg-fmt-blue-hover text-white text-[11px] font-heading font-bold uppercase tracking-wider shadow-xs transition-colors cursor-pointer"
+                                      className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-fmt-blue hover:bg-fmt-blue-hover text-white text-[11px] font-heading font-bold uppercase tracking-wider shadow-sm transition-colors cursor-pointer"
                                     >
                                       <Scale className="w-3.5 h-3.5 text-amber-400" />
                                       <span>Lançar Súmula da Luta</span>
@@ -634,7 +634,7 @@ export default function ArvoreTorneio({ eventoIdInicial = null }) {
                           {/* Finalista 1 */}
                           <div className={`p-3 rounded-xl border text-xs transition-all ${
                             confrontoFinal?.vencedor && confrontoFinal.vencedor.id === confrontoFinal.atletaVermelho?.id
-                              ? 'bg-emerald-50 border-emerald-400 font-bold shadow-xs'
+                              ? 'bg-emerald-50 border-emerald-400 font-bold shadow-sm'
                               : confrontoFinal?.atletaVermelho
                               ? 'bg-red-50/70 border-red-200 text-slate-900'
                               : 'bg-white border-slate-200 text-slate-400 italic'
@@ -652,7 +652,7 @@ export default function ArvoreTorneio({ eventoIdInicial = null }) {
                           {/* Finalista 2 */}
                           <div className={`p-3 rounded-xl border text-xs transition-all ${
                             confrontoFinal?.vencedor && confrontoFinal.vencedor.id === confrontoFinal.atletaAzul?.id
-                              ? 'bg-emerald-50 border-emerald-400 font-bold shadow-xs'
+                              ? 'bg-emerald-50 border-emerald-400 font-bold shadow-sm'
                               : confrontoFinal?.atletaAzul
                               ? 'bg-blue-50/70 border-blue-200 text-slate-900'
                               : 'bg-white border-slate-200 text-slate-400 italic'
@@ -665,7 +665,7 @@ export default function ArvoreTorneio({ eventoIdInicial = null }) {
 
                           {/* Botão de Súmula da Final se ambos os finalistas estiverem definidos */}
                           {confrontoFinal?.status === 'FINALIZADA' ? (
-                            <div className="p-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 text-white text-center shadow-md animate-in zoom-in-95">
+                            <div className="p-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 text-white text-center shadow-md animate-zoom-in">
                               <Crown className="w-6 h-6 mx-auto mb-1 text-yellow-200" />
                               <span className="text-[10px] uppercase font-extrabold tracking-wider block text-yellow-100">
                                 Campeão Estadual Consagrado

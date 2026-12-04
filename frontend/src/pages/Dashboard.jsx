@@ -197,7 +197,7 @@ export default function Dashboard() {
                   onClick={() => setSubAbaTorneios('chaves')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all cursor-pointer ${
                     subAbaTorneios === 'chaves'
-                      ? 'bg-white text-fmt-blue shadow-xs font-bold'
+                      ? 'bg-white text-fmt-blue shadow-sm font-bold'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -210,7 +210,7 @@ export default function Dashboard() {
                   onClick={() => setSubAbaTorneios('inscricoes')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all cursor-pointer ${
                     subAbaTorneios === 'inscricoes'
-                      ? 'bg-white text-fmt-blue shadow-xs font-bold'
+                      ? 'bg-white text-fmt-blue shadow-sm font-bold'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -222,7 +222,7 @@ export default function Dashboard() {
                   onClick={() => setSubAbaTorneios('calendario')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all cursor-pointer ${
                     subAbaTorneios === 'calendario'
-                      ? 'bg-white text-fmt-blue shadow-xs font-bold'
+                      ? 'bg-white text-fmt-blue shadow-sm font-bold'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -320,7 +320,7 @@ export default function Dashboard() {
         return (
           <div className="space-y-8">
             {/* Banner de Boas-Vindas Customizado por Perfil (exibido na Visão Geral) */}
-            <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-6 text-left">
+            <div className="bg-white rounded-xl border border-slate-200/90 shadow-sm p-6 text-left">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-semibold mb-2.5 ${infoPerfil.badgeColor}`}>
@@ -484,7 +484,7 @@ export default function Dashboard() {
         />
 
         {/* Conteúdo Central Exclusivo do Módulo Ativo */}
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+        <main id="conteudo-principal" className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 overflow-y-auto">
           <div className="max-w-7xl mx-auto space-y-6">
             {/* Renderização Condicional Exclusiva do Módulo Selecionado */}
             {renderModuloConteudo()}

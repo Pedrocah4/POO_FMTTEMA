@@ -118,7 +118,7 @@ export default function VitrineParceiros({ compact = false }) {
   if (loading && parceiros.length === 0) {
     return (
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs p-5 animate-pulse">
+        <div className="bg-white rounded-xl border border-slate-200/90 shadow-sm p-5 animate-pulse">
           <div className="h-4 bg-slate-200 rounded w-48 mb-4"></div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((n) => (
@@ -169,7 +169,7 @@ export default function VitrineParceiros({ compact = false }) {
         className={`group relative flex flex-col items-center justify-between rounded-xl border bg-white p-4 transition-all duration-200 h-full ${
           destaqueCarrossel
             ? 'border-fmt-blue/30 shadow-md hover:border-fmt-blue hover:shadow-lg'
-            : 'border-slate-200/90 shadow-xs hover:border-fmt-blue/50 hover:shadow-md hover:-translate-y-0.5'
+            : 'border-slate-200/90 shadow-sm hover:border-fmt-blue/50 hover:shadow-md hover:-translate-y-0.5'
         }`}
       >
         {/* Topo: Categoria e ícone de link externo */}
@@ -283,7 +283,7 @@ export default function VitrineParceiros({ compact = false }) {
                 onClick={() => setModoExibicao('GRID')}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                   modoExibicao === 'GRID'
-                    ? 'bg-white text-fmt-blue shadow-xs'
+                    ? 'bg-white text-fmt-blue shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -295,7 +295,7 @@ export default function VitrineParceiros({ compact = false }) {
                 onClick={() => setModoExibicao('CARROSSEL')}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                   modoExibicao === 'CARROSSEL'
-                    ? 'bg-white text-fmt-blue shadow-xs'
+                    ? 'bg-white text-fmt-blue shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >

@@ -182,7 +182,7 @@ export default function CalendarioEventosPublico() {
             return (
               <article
                 key={evento.id}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:shadow-xl hover:border-fmt-blue/40 transition-all duration-300"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-sm hover:shadow-xl hover:border-fmt-blue/40 transition-all duration-300"
               >
                 <div>
                   {/* Topo Visual: Cartaz do Evento + Badge de Data e Status */}
@@ -209,7 +209,7 @@ export default function CalendarioEventosPublico() {
                     )}
 
                     {/* Selo de Data (Canto Superior Esquerdo) */}
-                    <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs rounded-xl px-3 py-1.5 text-center shadow-md border border-slate-200/80">
+                    <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm rounded-xl px-3 py-1.5 text-center shadow-md border border-slate-200/80">
                       <span className="block font-heading font-black text-base text-fmt-blue leading-none">
                         {dia}
                       </span>

@@ -112,16 +112,18 @@ export default function TabelaPendencias() {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 tabular-nums">
             {usuarios.length} {usuarios.length === 1 ? 'pendência' : 'pendências'}
           </span>
           <button
+            type="button"
             onClick={carregarPendencias}
             disabled={carregando}
-            className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 transition"
+            aria-label="Recarregar pendências"
+            className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors cursor-pointer"
             title="Recarregar pendências"
           >
-            <RefreshCw className={`w-4 h-4 ${carregando ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${carregando ? 'animate-spin' : ''}`} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -129,7 +131,9 @@ export default function TabelaPendencias() {
       {/* Alerta de Feedback (Sucesso/Erro) */}
       {feedback && (
         <div
-          className={`p-3.5 mb-4 rounded-lg text-xs font-medium border flex items-center justify-between transition-all ${
+          role="status"
+          aria-live="polite"
+          className={`p-3.5 mb-4 rounded-lg text-xs font-medium border flex items-center justify-between transition-colors ${
             feedback.tipo === 'sucesso'
               ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
               : feedback.tipo === 'erro'
@@ -138,8 +142,13 @@ export default function TabelaPendencias() {
           }`}
         >
           <span>{feedback.mensagem}</span>
-          <button onClick={() => setFeedback(null)} className="ml-2 font-bold hover:opacity-75">
-            ✕
+          <button
+            type="button"
+            onClick={() => setFeedback(null)}
+            aria-label="Fechar aviso"
+            className="ml-2 p-1 rounded hover:bg-black/5 cursor-pointer"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       )}

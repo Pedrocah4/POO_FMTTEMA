@@ -143,23 +143,27 @@ export default function PainelFinanceiroAnuidades() {
       {/* Toast Flutuante (Convenção Obrigatória do Grupo) */}
       {toast && (
         <div
-          className={`fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-semibold transition-all animate-bounceIn ${
+          role="status"
+          aria-live="polite"
+          className={`fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-semibold transition-colors animate-fade-in ${
             toast.tipo === 'sucesso'
               ? 'bg-emerald-600 text-white border-emerald-500 shadow-emerald-900/20'
               : 'bg-rose-600 text-white border-rose-500 shadow-rose-900/20'
           }`}
         >
           {toast.tipo === 'sucesso' ? (
-            <CheckCircle2 className="w-5 h-5 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
           ) : (
-            <AlertTriangle className="w-5 h-5 shrink-0" />
+            <AlertTriangle className="w-5 h-5 shrink-0" aria-hidden="true" />
           )}
           <span>{toast.mensagem}</span>
           <button
+            type="button"
             onClick={() => setToast(null)}
+            aria-label="Fechar aviso"
             className="p-1 hover:bg-white/20 rounded-md transition-colors ml-2 cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       )}
@@ -198,7 +202,7 @@ export default function PainelFinanceiroAnuidades() {
       {/* Cards de Métricas e Adimplência (Apenas visão Admin) */}
       {isAdmin ? (
         <>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6 tabular-nums">
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Total Cadastrado</span>
               <div className="flex items-baseline gap-2 mt-1">
@@ -294,7 +298,7 @@ export default function PainelFinanceiroAnuidades() {
           <p className="text-xs font-semibold text-slate-600">Nenhum registro financeiro encontrado com os filtros atuais.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-xs">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
           <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 uppercase font-heading font-bold text-[11px] tracking-wider">
               <tr>
@@ -379,7 +383,7 @@ export default function PainelFinanceiroAnuidades() {
                         !isPago ? (
                           <button
                             onClick={() => setBeneficiarioParaPagar(item)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all active:scale-[0.98] cursor-pointer"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>Confirmar Pagamento</span>
@@ -394,7 +398,7 @@ export default function PainelFinanceiroAnuidades() {
                         !isPago ? (
                           <button
                             onClick={() => setBeneficiarioParaAnexar(item)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-fmt-blue hover:bg-fmt-blue-hover text-white font-bold text-xs shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-fmt-blue hover:bg-fmt-blue-hover text-white font-bold text-xs shadow-sm transition-all active:scale-[0.98] cursor-pointer"
                           >
                             <Upload className="w-3.5 h-3.5" />
                             <span>{item.comprovante ? 'Substituir Anexo' : 'Enviar Comprovante'}</span>
@@ -437,18 +441,25 @@ export default function PainelFinanceiroAnuidades() {
 
       {/* Modal para Visualização Rápida de Comprovante */}
       {comprovanteVisualizar && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-fadeIn">
-          <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6 text-left border border-slate-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overscroll-contain animate-fade-in">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="visualizar-comprovante-title"
+            className="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6 text-left border border-slate-200 animate-zoom-in"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-              <h3 className="font-heading font-extrabold text-base text-fmt-blue flex items-center gap-2">
-                <FileText className="w-4 h-4 text-fmt-blue" />
+              <h3 id="visualizar-comprovante-title" className="font-heading font-extrabold text-base text-fmt-blue flex items-center gap-2">
+                <FileText className="w-4 h-4 text-fmt-blue" aria-hidden="true" />
                 <span>Comprovante de Pagamento</span>
               </h3>
               <button
+                type="button"
                 onClick={() => setComprovanteVisualizar(null)}
+                aria-label="Fechar modal"
                 className="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 

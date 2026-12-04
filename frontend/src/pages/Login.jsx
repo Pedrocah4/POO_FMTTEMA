@@ -93,7 +93,7 @@ export default function Login() {
             {cadastradoComSucesso && (
               <div 
                 role="status"
-                className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs sm:text-sm flex items-start gap-3 animate-in fade-in duration-200 shadow-sm"
+                className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs sm:text-sm flex items-start gap-3 animate-fade-in shadow-sm"
               >
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <div className="flex-1 leading-relaxed">
@@ -109,7 +109,7 @@ export default function Login() {
             {errorMessage && (
               <div 
                 role="alert" 
-                className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm flex items-start gap-3 animate-in fade-in duration-200"
+                className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm flex items-start gap-3 animate-fade-in"
               >
                 <AlertCircle className="w-5 h-5 text-fmt-red shrink-0 mt-0.5" />
                 <div className="flex-1 leading-relaxed">
@@ -121,53 +121,58 @@ export default function Login() {
             {/* Formulário de Autenticação */}
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label htmlFor="email-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                   E-mail Institucional
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <Mail className="w-4 h-4" />
+                    <Mail className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <input
                     id="email-input"
+                    name="email"
                     type="email"
+                    autoComplete="email"
+                    spellCheck={false}
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="admin@fmttema.com"
                     disabled={loading}
-                    className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg text-fmt-dark placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-fmt-blue focus:border-transparent transition-all disabled:bg-slate-100 disabled:cursor-not-allowed"
+                    className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg text-fmt-dark placeholder-slate-400 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-blue focus-visible:border-transparent transition-colors disabled:bg-slate-100 disabled:cursor-not-allowed"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
+                  <label htmlFor="senha-input" className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                     Senha de Acesso
                   </label>
                 </div>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <Lock className="w-4 h-4" />
+                    <Lock className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <input
                     id="senha-input"
+                    name="password"
                     type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
                     required
                     value={senha}
                     onChange={(e) => setSenha(e.target.value)}
                     placeholder="••••••••"
                     disabled={loading}
-                    className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-300 rounded-lg text-fmt-dark placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-fmt-blue focus:border-transparent transition-all disabled:bg-slate-100 disabled:cursor-not-allowed"
+                    className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-300 rounded-lg text-fmt-dark placeholder-slate-400 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-blue focus-visible:border-transparent transition-colors disabled:bg-slate-100 disabled:cursor-not-allowed"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
-                    tabIndex={-1}
+                    aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                    className="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-600 transition-colors cursor-pointer rounded-r-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-blue"
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                   </button>
                 </div>
               </div>
@@ -177,12 +182,12 @@ export default function Login() {
                 id="btn-login"
                 type="submit"
                 disabled={loading}
-                className="w-full mt-3 py-3 px-4 bg-fmt-red hover:bg-fmt-red-hover text-white font-heading font-bold text-sm rounded-lg shadow-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full mt-3 py-3 px-4 bg-fmt-red hover:bg-fmt-red-hover text-white font-heading font-bold text-sm rounded-lg shadow-sm active:scale-[0.99] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-red focus-visible:ring-offset-1"
               >
                 {loading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Autenticando...</span>
+                    <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                    <span>Autenticando…</span>
                   </>
                 ) : (
                   <span>Entrar no Sistema</span>
@@ -196,9 +201,9 @@ export default function Login() {
                 </p>
                 <Link
                   to="/cadastrar"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-fmt-blue font-heading font-bold text-xs border border-slate-200 transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-fmt-blue font-heading font-bold text-xs border border-slate-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-blue"
                 >
-                  <UserPlus className="w-4 h-4 text-fmt-red" />
+                  <UserPlus className="w-4 h-4 text-fmt-red" aria-hidden="true" />
                   <span>Solicitar Auto-Cadastro (Atleta ou Academia)</span>
                 </Link>
               </div>

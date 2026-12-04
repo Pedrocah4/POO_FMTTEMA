@@ -28,6 +28,20 @@ export default {
       boxShadow: {
         'institutional': '0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04)',
         'card': '0 2px 4px 0 rgba(0, 40, 104, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        zoomIn: {
+          '0%': { opacity: '0', transform: 'scale(0.97)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.18s ease-out',
+        'zoom-in': 'zoomIn 0.18s ease-out',
       }
     },
   },

@@ -317,7 +317,7 @@ export default function PainelComercialParceiros() {
         key={parceiro.id}
         className={`flex flex-col justify-between rounded-xl border p-4 transition-all ${
           parceiro.ativo
-            ? 'bg-white border-slate-200/90 shadow-xs hover:border-fmt-blue/40 hover:shadow-md'
+            ? 'bg-white border-slate-200/90 shadow-sm hover:border-fmt-blue/40 hover:shadow-md'
             : 'bg-slate-50/80 border-slate-200 opacity-75'
         }`}
       >
@@ -475,7 +475,7 @@ export default function PainelComercialParceiros() {
       {/* Toast Flutuante (Convenção Obrigatória do Grupo) */}
       {toast && (
         <div
-          className={`fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-semibold transition-all animate-bounceIn ${
+          className={`fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-semibold transition-all animate-fade-in ${
             toast.tipo === 'sucesso'
               ? 'bg-emerald-600 text-white border-emerald-500 shadow-emerald-900/20'
               : 'bg-rose-600 text-white border-rose-500 shadow-rose-900/20'
@@ -703,7 +703,7 @@ export default function PainelComercialParceiros() {
                   onClick={() => setModoLogo('URL')}
                   className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                     modoLogo === 'URL'
-                      ? 'bg-white text-fmt-blue shadow-xs'
+                      ? 'bg-white text-fmt-blue shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -716,7 +716,7 @@ export default function PainelComercialParceiros() {
                   onClick={() => setModoLogo('ARQUIVO')}
                   className={`flex items-center justify-center gap-1.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                     modoLogo === 'ARQUIVO'
-                      ? 'bg-white text-fmt-blue shadow-xs'
+                      ? 'bg-white text-fmt-blue shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -851,7 +851,7 @@ export default function PainelComercialParceiros() {
                   onClick={() => setModoVisualizacao('GRID')}
                   className={`p-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                     modoVisualizacao === 'GRID'
-                      ? 'bg-white text-fmt-blue shadow-xs'
+                      ? 'bg-white text-fmt-blue shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                   title="Visualizar em Grid Alinhado"
@@ -863,7 +863,7 @@ export default function PainelComercialParceiros() {
                   onClick={() => setModoVisualizacao('CARROSSEL')}
                   className={`p-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                     modoVisualizacao === 'CARROSSEL'
-                      ? 'bg-white text-fmt-blue shadow-xs'
+                      ? 'bg-white text-fmt-blue shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                   title="Visualizar em Carrossel"
@@ -936,7 +936,7 @@ export default function PainelComercialParceiros() {
 
       {/* Modal de Confirmação de Exclusão */}
       {confirmarExclusao && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
           <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 text-left border border-slate-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <h3 className="font-heading font-extrabold text-base text-rose-700 flex items-center gap-2">
@@ -969,7 +969,7 @@ export default function PainelComercialParceiros() {
               <button
                 type="button"
                 onClick={handleConfirmarExclusao}
-                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm cursor-pointer"
               >
                 Confirmar Exclusão
               </button>

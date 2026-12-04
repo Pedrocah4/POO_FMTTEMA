@@ -140,15 +140,15 @@ export default function PainelEscalaArbitro() {
 
       {/* Alertas de Feedback */}
       {mensagemSucesso && (
-        <div className="p-4 mb-6 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-center gap-2.5 animate-fadeIn">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div role="status" aria-live="polite" className="p-4 mb-6 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-center gap-2.5 animate-fade-in">
+          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
           <span>{mensagemSucesso}</span>
         </div>
       )}
 
       {erro && (
-        <div className="p-4 mb-6 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm flex items-center gap-2.5">
-          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+        <div role="alert" className="p-4 mb-6 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm flex items-center gap-2.5">
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" aria-hidden="true" />
           <span>{erro}</span>
         </div>
       )}
@@ -306,7 +306,7 @@ export default function PainelEscalaArbitro() {
 
       {/* Modal Institucional de Confirmação FMTTEMA (CARD-19) */}
       {modalRecusaEscalaId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 text-left">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-red-50 text-fmt-red">

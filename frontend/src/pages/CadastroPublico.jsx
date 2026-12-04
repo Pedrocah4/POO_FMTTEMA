@@ -7,9 +7,9 @@ import {
   User,
   Building2,
   ShieldAlert,
-  CheckCircle2,
   AlertCircle,
   ArrowRight,
+  ArrowLeft,
   Eye,
   EyeOff,
   Phone,
@@ -18,7 +18,6 @@ import {
   Calendar,
   Award,
   Scale,
-  Sparkles,
   Lock
 } from 'lucide-react';
 
@@ -34,7 +33,6 @@ const CATEGORIAS_PESO = [
   'Peso-Super-Pesado (Acima de 91.0 kg)'
 ];
 
-// Utilitários de Máscaras
 function formatarCPF(valor) {
   const apenasNumeros = valor.replace(/\D/g, '').slice(0, 11);
   return apenasNumeros
@@ -63,7 +61,6 @@ export default function CadastroPublico() {
   const [erro, setErro] = useState(null);
   const [academias, setAcademias] = useState([]);
 
-  // Form Atleta
   const [formAtleta, setFormAtleta] = useState({
     nome: '',
     apelido: '',
@@ -78,7 +75,6 @@ export default function CadastroPublico() {
     confirmaSenha: ''
   });
 
-  // Form Academia
   const [formAcademia, setFormAcademia] = useState({
     nome: '',
     responsavel: '',
@@ -89,7 +85,6 @@ export default function CadastroPublico() {
     confirmaSenha: ''
   });
 
-  // Carrega lista de academias para vínculo do atleta
   useEffect(() => {
     api.get('/api/academias')
       .then(res => setAcademias(res.data || []))
@@ -144,7 +139,6 @@ export default function CadastroPublico() {
       };
 
       await api.post('/api/atletas', payload);
-      // Redireciona para /login com mensagem de sucesso
       navigate('/login?sucesso=cadastro_pendente', {
         state: {
           mensagemSucesso: 'Cadastro recebido com sucesso! Sua solicitação está sob análise de homologação (status PENDENTE_APROVACAO).'
@@ -183,7 +177,6 @@ export default function CadastroPublico() {
       };
 
       await api.post('/api/academias', payload);
-      // Redireciona para /login com mensagem de sucesso
       navigate('/login?sucesso=cadastro_pendente', {
         state: {
           mensagemSucesso: 'Cadastro da agremiação recebido com sucesso! Aguarde a homologação da FMTTEMA (status PENDENTE_APROVACAO).'
@@ -197,51 +190,72 @@ export default function CadastroPublico() {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between font-sans antialiased selection:bg-fmt-red selection:text-white relative overflow-hidden py-10 px-4 sm:px-6">
-      {/* Background Decorativo */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-fmt-blue/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-fmt-red/15 rounded-full blur-3xl pointer-events-none" />
+  const inputBaseClass =
+    'w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-fmt-dark placeholder-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-blue focus-visible:border-transparent transition-colors disabled:bg-slate-100';
 
-      {/* Cabeçalho */}
-      <header className="max-w-4xl mx-auto w-full flex items-center justify-between pb-6 border-b border-white/10 z-10">
-        <Link to="/" className="flex items-center gap-3">
-          <FmttemaLogo size="md" light={true} />
-        </Link>
-        <Link
-          to="/login"
-          className="text-xs font-heading font-semibold text-slate-300 hover:text-white bg-white/10 hover:bg-white/15 px-4 py-2 rounded-lg border border-white/10 transition-colors"
-        >
-          Já é filiado? Entrar
-        </Link>
+  return (
+    <div className="min-h-screen bg-fmt-light text-fmt-dark flex flex-col justify-between font-sans antialiased">
+      <a
+        href="#conteudo-principal"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-fmt-blue focus:font-bold focus:shadow-lg"
+      >
+        Pular para o conteúdo principal
+      </a>
+
+      {/* Cabeçalho Institucional */}
+      <header className="bg-fmt-blue text-white shadow-md border-b-4 border-fmt-red sticky top-0 z-30">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+          <Link
+            to="/"
+            className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            title="Voltar à Página Inicial"
+          >
+            <FmttemaLogo size="md" light={true} />
+          </Link>
+
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-heading font-semibold text-slate-200 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Página Inicial</span>
+            </Link>
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-heading font-bold text-white bg-fmt-red hover:bg-fmt-red-hover shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <span>Já é filiado? Entrar</span>
+            </Link>
+          </div>
+        </div>
       </header>
 
       {/* Card Central */}
-      <main className="max-w-2xl mx-auto w-full my-8 z-10">
-        <div className="bg-slate-900/90 border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
+      <main id="conteudo-principal" className="max-w-2xl mx-auto w-full px-4 sm:px-6 my-8 sm:my-10 flex-1">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm text-left">
           {/* Título e Apresentação */}
           <div className="text-center mb-8">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fmt-red/20 text-fmt-red border border-fmt-red/30 text-xs font-bold uppercase tracking-wider mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
+            <p className="text-[11px] font-heading font-extrabold uppercase tracking-wider text-fmt-red mb-1.5">
               Filiação Oficial FMTTEMA
-            </span>
-            <h1 className="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight">
+            </p>
+            <h1 className="font-heading font-extrabold text-2xl sm:text-3xl text-fmt-blue tracking-tight">
               Solicitação de Cadastro Público
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-2 max-w-lg mx-auto">
-              Preencha os dados oficiais para requerer a sua filiação na Federação de Muaythai Tradicional do Maranhão.
+            <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-lg mx-auto leading-relaxed">
+              Preencha os dados oficiais para requerer a sua filiação na Federação de Muaythai Tradicional do Estado do Maranhão.
             </p>
           </div>
 
           {/* Aviso Obrigatório do Grupo: PENDENTE_APROVACAO */}
-          <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 mb-8 text-amber-200 text-xs sm:text-sm leading-relaxed flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-7 text-amber-900 text-xs leading-relaxed flex items-start gap-3">
+            <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <strong className="block font-heading font-bold text-amber-300 uppercase tracking-wide text-xs mb-0.5">
+              <strong className="block font-heading font-bold text-amber-900 uppercase tracking-wide text-[11px] mb-0.5">
                 Regulamento Oficial FMTTEMA
               </strong>
               Todo novo cadastro inicia automaticamente com o status{' '}
-              <span className="font-mono bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded font-bold">
+              <span className="font-mono bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded font-bold border border-amber-300">
                 PENDENTE_APROVACAO
               </span>
               . Seu acesso completo ao portal esportivo será liberado após a validação cadastral da Diretoria da Federação.
@@ -249,44 +263,55 @@ export default function CadastroPublico() {
           </div>
 
           {/* Abas de Escolha de Perfil */}
-          <div className="grid grid-cols-2 gap-2 p-1.5 bg-slate-950/80 rounded-2xl border border-white/10 mb-8">
+          <div
+            role="tablist"
+            aria-label="Tipo de filiação"
+            className="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-xl border border-slate-200 mb-7"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={tipoCadastro === 'ATLETA'}
               onClick={() => {
                 setTipoCadastro('ATLETA');
                 setErro(null);
               }}
-              className={`flex items-center justify-center gap-2.5 py-3 rounded-xl font-heading font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg font-heading font-bold text-xs sm:text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-blue ${
                 tipoCadastro === 'ATLETA'
-                  ? 'bg-gradient-to-r from-fmt-red to-fmt-red-hover text-white shadow-lg'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-fmt-red text-white shadow-sm'
+                  : 'text-slate-600 hover:text-fmt-dark hover:bg-white/70'
               }`}
             >
-              <User className="w-4 h-4" />
+              <User className="w-4 h-4" aria-hidden="true" />
               <span>Atleta Individual</span>
             </button>
 
             <button
               type="button"
+              role="tab"
+              aria-selected={tipoCadastro === 'ACADEMIA'}
               onClick={() => {
                 setTipoCadastro('ACADEMIA');
                 setErro(null);
               }}
-              className={`flex items-center justify-center gap-2.5 py-3 rounded-xl font-heading font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg font-heading font-bold text-xs sm:text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-blue ${
                 tipoCadastro === 'ACADEMIA'
-                  ? 'bg-gradient-to-r from-fmt-blue to-fmt-blue-hover text-white shadow-lg'
-                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+                  ? 'bg-fmt-blue text-white shadow-sm'
+                  : 'text-slate-600 hover:text-fmt-dark hover:bg-white/70'
               }`}
             >
-              <Building2 className="w-4 h-4" />
+              <Building2 className="w-4 h-4" aria-hidden="true" />
               <span>Academia / Agremiação</span>
             </button>
           </div>
 
           {/* Banner de Erro */}
           {erro && (
-            <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4 mb-6 flex items-center gap-3 text-red-300 text-xs sm:text-sm">
-              <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+            <div
+              role="alert"
+              className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex items-center gap-3 text-red-800 text-xs sm:text-sm animate-fade-in"
+            >
+              <AlertCircle className="w-5 h-5 text-fmt-red shrink-0" aria-hidden="true" />
               <span>{erro}</span>
             </div>
           )}
@@ -296,63 +321,81 @@ export default function CadastroPublico() {
             <form onSubmit={handleSubmitAtleta} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="atleta-nome" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Nome Completo *
                   </label>
                   <input
+                    id="atleta-nome"
+                    name="nome"
                     type="text"
                     required
+                    autoComplete="name"
                     value={formAtleta.nome}
                     onChange={(e) => handleChangeAtleta('nome', e.target.value)}
-                    placeholder="Ex: Lucas Oliveira"
-                    className="w-full bg-slate-950/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                    placeholder="Ex: Lucas Oliveira…"
+                    disabled={loading}
+                    className={inputBaseClass}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="atleta-apelido" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Apelido de Luta (Opcional)
                   </label>
                   <input
+                    id="atleta-apelido"
+                    name="apelido"
                     type="text"
+                    autoComplete="nickname"
                     value={formAtleta.apelido}
                     onChange={(e) => handleChangeAtleta('apelido', e.target.value)}
-                    placeholder="Ex: Pitbull / Demolidor"
-                    className="w-full bg-slate-950/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                    placeholder="Ex: Pitbull / Demolidor…"
+                    disabled={loading}
+                    className={inputBaseClass}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    CPF (com máscara) *
+                  <label htmlFor="atleta-cpf" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                    CPF *
                   </label>
                   <div className="relative">
-                    <CreditCard className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <CreditCard className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <input
+                      id="atleta-cpf"
+                      name="cpf"
                       type="text"
+                      inputMode="numeric"
+                      spellCheck={false}
+                      autoComplete="off"
                       required
                       value={formAtleta.cpf}
                       onChange={(e) => handleChangeAtleta('cpf', e.target.value)}
                       placeholder="000.000.000-00"
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10 font-mono tabular-nums`}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="atleta-nascimento" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Data de Nascimento *
                   </label>
                   <div className="relative">
-                    <Calendar className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <Calendar className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <input
+                      id="atleta-nascimento"
+                      name="dataNascimento"
                       type="date"
+                      autoComplete="bday"
                       required
                       value={formAtleta.dataNascimento}
                       onChange={(e) => handleChangeAtleta('dataNascimento', e.target.value)}
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10 tabular-nums`}
                     />
                   </div>
                 </div>
@@ -360,13 +403,16 @@ export default function CadastroPublico() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="atleta-peso" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Peso Atual (kg) *
                   </label>
                   <div className="relative">
-                    <Scale className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <Scale className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <input
+                      id="atleta-peso"
+                      name="peso"
                       type="number"
+                      inputMode="decimal"
                       step="0.1"
                       min="30"
                       max="150"
@@ -374,22 +420,26 @@ export default function CadastroPublico() {
                       value={formAtleta.peso}
                       onChange={(e) => handleChangeAtleta('peso', e.target.value)}
                       placeholder="Ex: 68.5"
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10 tabular-nums`}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="atleta-categoria" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Categoria Oficial de Peso *
                   </label>
                   <select
+                    id="atleta-categoria"
+                    name="categoria"
                     value={formAtleta.categoria}
                     onChange={(e) => handleChangeAtleta('categoria', e.target.value)}
-                    className="w-full bg-slate-950/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                    disabled={loading}
+                    className={inputBaseClass}
                   >
                     {CATEGORIAS_PESO.map(cat => (
-                      <option key={cat} value={cat.split(' ')[0]} className="bg-slate-900 text-white">
+                      <option key={cat} value={cat.split(' ')[0]}>
                         {cat}
                       </option>
                     ))}
@@ -399,18 +449,21 @@ export default function CadastroPublico() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="atleta-graduacao" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Graduação Inicial (Kruang) *
                   </label>
                   <div className="relative">
-                    <Award className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <Award className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <select
+                      id="atleta-graduacao"
+                      name="graduacao"
                       value={formAtleta.graduacao}
                       onChange={(e) => handleChangeAtleta('graduacao', e.target.value)}
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10`}
                     >
                       {CORES_KRUANG.map(cor => (
-                        <option key={cor} value={cor} className="bg-slate-900 text-white">
+                        <option key={cor} value={cor}>
                           {cor}
                         </option>
                       ))}
@@ -419,21 +472,24 @@ export default function CadastroPublico() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="atleta-academia" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Academia de Origem
                   </label>
                   <div className="relative">
-                    <Building2 className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <select
+                      id="atleta-academia"
+                      name="academiaId"
                       value={formAtleta.academiaId}
                       onChange={(e) => handleChangeAtleta('academiaId', e.target.value)}
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10`}
                     >
-                      <option value="" className="bg-slate-900 text-white">
+                      <option value="">
                         -- Atleta Independente / Não listada --
                       </option>
                       {academias.map(ac => (
-                        <option key={ac.id} value={ac.id} className="bg-slate-900 text-white">
+                        <option key={ac.id} value={ac.id}>
                           {ac.nome} ({ac.cidade})
                         </option>
                       ))}
@@ -443,59 +499,73 @@ export default function CadastroPublico() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label htmlFor="atleta-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                   E-mail de Login *
                 </label>
                 <input
+                  id="atleta-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  spellCheck={false}
                   required
                   value={formAtleta.email}
                   onChange={(e) => handleChangeAtleta('email', e.target.value)}
                   placeholder="seu.email@exemplo.com"
-                  className="w-full bg-slate-950/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                  disabled={loading}
+                  className={inputBaseClass}
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="atleta-senha" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Senha (mínimo 6 dígitos) *
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <input
+                      id="atleta-senha"
+                      name="senha"
                       type={mostrarSenha ? 'text' : 'password'}
+                      autoComplete="new-password"
                       required
                       minLength={6}
                       value={formAtleta.senha}
                       onChange={(e) => handleChangeAtleta('senha', e.target.value)}
-                      placeholder="******"
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                      placeholder="••••••"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10 pr-10`}
                     />
                     <button
                       type="button"
                       onClick={() => setMostrarSenha(prev => !prev)}
-                      className="absolute right-3.5 top-3 text-slate-400 hover:text-white"
+                      aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
+                      className="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-blue rounded-r-lg"
                     >
-                      {mostrarSenha ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      {mostrarSenha ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                     </button>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="atleta-confirma-senha" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Confirmar Senha *
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <input
+                      id="atleta-confirma-senha"
+                      name="confirmaSenha"
                       type={mostrarSenha ? 'text' : 'password'}
+                      autoComplete="new-password"
                       required
                       minLength={6}
                       value={formAtleta.confirmaSenha}
                       onChange={(e) => handleChangeAtleta('confirmaSenha', e.target.value)}
-                      placeholder="******"
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-red focus:ring-1 focus:ring-fmt-red transition-all"
+                      placeholder="••••••"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10`}
                     />
                   </div>
                 </div>
@@ -504,10 +574,10 @@ export default function CadastroPublico() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-6 py-3.5 rounded-xl bg-gradient-to-r from-fmt-red to-fmt-red-hover hover:from-red-600 hover:to-red-700 text-white font-heading font-extrabold text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full mt-4 py-3 px-4 rounded-lg bg-fmt-red hover:bg-fmt-red-hover text-white font-heading font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-red focus-visible:ring-offset-1"
               >
-                {loading ? 'Enviando Cadastro...' : 'Concluir Cadastro de Atleta'}
-                <ArrowRight className="w-4 h-4" />
+                <span>{loading ? 'Enviando cadastro…' : 'Concluir Cadastro de Atleta'}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </form>
           )}
@@ -516,53 +586,66 @@ export default function CadastroPublico() {
           {tipoCadastro === 'ACADEMIA' && (
             <form onSubmit={handleSubmitAcademia} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label htmlFor="academia-nome" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                   Nome da Academia / Centro de Treinamento *
                 </label>
                 <div className="relative">
-                  <Building2 className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                  <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                   <input
+                    id="academia-nome"
+                    name="nome"
                     type="text"
+                    autoComplete="organization"
                     required
                     value={formAcademia.nome}
                     onChange={(e) => handleChangeAcademia('nome', e.target.value)}
-                    placeholder="Ex: CT Ilha Fight Muaythai"
-                    className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-blue focus:ring-1 focus:ring-fmt-blue transition-all"
+                    placeholder="Ex: CT Ilha Fight Muaythai…"
+                    disabled={loading}
+                    className={`${inputBaseClass} pl-10`}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="academia-responsavel" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Mestre / Kru Responsável *
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <input
+                      id="academia-responsavel"
+                      name="responsavel"
                       type="text"
+                      autoComplete="name"
                       required
                       value={formAcademia.responsavel}
                       onChange={(e) => handleChangeAcademia('responsavel', e.target.value)}
-                      placeholder="Ex: Kru Marcos Silva"
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-blue focus:ring-1 focus:ring-fmt-blue transition-all"
+                      placeholder="Ex: Kru Marcos Silva…"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10`}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Telefone / WhatsApp (com máscara) *
+                  <label htmlFor="academia-telefone" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Telefone / WhatsApp *
                   </label>
                   <div className="relative">
-                    <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <input
-                      type="text"
+                      id="academia-telefone"
+                      name="telefone"
+                      type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel"
                       required
                       value={formAcademia.telefone}
                       onChange={(e) => handleChangeAcademia('telefone', e.target.value)}
                       placeholder="(98) 98888-7777"
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-fmt-blue focus:ring-1 focus:ring-fmt-blue transition-all"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10 font-mono tabular-nums`}
                     />
                   </div>
                 </div>
@@ -570,77 +653,95 @@ export default function CadastroPublico() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="academia-cidade" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Cidade / Polo Regional *
                   </label>
                   <div className="relative">
-                    <MapPin className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <input
+                      id="academia-cidade"
+                      name="cidade"
                       type="text"
+                      autoComplete="address-level2"
                       required
                       value={formAcademia.cidade}
                       onChange={(e) => handleChangeAcademia('cidade', e.target.value)}
                       placeholder="Ex: São Luís - MA"
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-blue focus:ring-1 focus:ring-fmt-blue transition-all"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10`}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="academia-email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     E-mail Institucional *
                   </label>
                   <input
+                    id="academia-email"
+                    name="email"
                     type="email"
+                    autoComplete="email"
+                    spellCheck={false}
                     required
                     value={formAcademia.email}
                     onChange={(e) => handleChangeAcademia('email', e.target.value)}
                     placeholder="contato@ctilhafight.com"
-                    className="w-full bg-slate-950/60 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-blue focus:ring-1 focus:ring-fmt-blue transition-all"
+                    disabled={loading}
+                    className={inputBaseClass}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="academia-senha" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Senha de Acesso (mínimo 6 dígitos) *
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <input
+                      id="academia-senha"
+                      name="senha"
                       type={mostrarSenha ? 'text' : 'password'}
+                      autoComplete="new-password"
                       required
                       minLength={6}
                       value={formAcademia.senha}
                       onChange={(e) => handleChangeAcademia('senha', e.target.value)}
-                      placeholder="******"
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-blue focus:ring-1 focus:ring-fmt-blue transition-all"
+                      placeholder="••••••"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10 pr-10`}
                     />
                     <button
                       type="button"
                       onClick={() => setMostrarSenha(prev => !prev)}
-                      className="absolute right-3.5 top-3 text-slate-400 hover:text-white"
+                      aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
+                      className="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-blue rounded-r-lg"
                     >
-                      {mostrarSenha ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      {mostrarSenha ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                     </button>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label htmlFor="academia-confirma-senha" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5">
                     Confirmar Senha *
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                    <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 pointer-events-none" aria-hidden="true" />
                     <input
+                      id="academia-confirma-senha"
+                      name="confirmaSenha"
                       type={mostrarSenha ? 'text' : 'password'}
+                      autoComplete="new-password"
                       required
                       minLength={6}
                       value={formAcademia.confirmaSenha}
                       onChange={(e) => handleChangeAcademia('confirmaSenha', e.target.value)}
-                      placeholder="******"
-                      className="w-full bg-slate-950/60 border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-fmt-blue focus:ring-1 focus:ring-fmt-blue transition-all"
+                      placeholder="••••••"
+                      disabled={loading}
+                      className={`${inputBaseClass} pl-10`}
                     />
                   </div>
                 </div>
@@ -649,27 +750,26 @@ export default function CadastroPublico() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-6 py-3.5 rounded-xl bg-gradient-to-r from-fmt-blue to-fmt-blue-hover hover:from-blue-700 hover:to-blue-800 text-white font-heading font-extrabold text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full mt-4 py-3 px-4 rounded-lg bg-fmt-blue hover:bg-fmt-blue-hover text-white font-heading font-bold text-sm shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-blue focus-visible:ring-offset-1"
               >
-                {loading ? 'Enviando Cadastro...' : 'Concluir Cadastro da Academia'}
-                <ArrowRight className="w-4 h-4" />
+                <span>{loading ? 'Enviando cadastro…' : 'Concluir Cadastro da Academia'}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </form>
           )}
 
           {/* Rodapé Interno do Card */}
-          <div className="mt-8 pt-6 border-t border-white/10 text-center text-xs text-slate-400">
+          <div className="mt-8 pt-5 border-t border-slate-100 text-center text-xs text-slate-500">
             Dúvidas com seu credenciamento? Contate a secretaria estadual:{' '}
-            <span className="text-slate-300 font-medium">contato@fmttema.com.br</span>
+            <span className="text-fmt-blue font-semibold">fmttema.org@outlook.com</span>
           </div>
         </div>
       </main>
 
       {/* Rodapé da Página */}
-      <footer className="max-w-4xl mx-auto w-full text-center text-slate-500 text-xs pt-4 border-t border-white/5 z-10">
-        &copy; 2026 Federação de Muaythai Tradicional do Estado do Maranhão &bull; Todos os direitos reservados.
+      <footer className="py-4 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">
+        Federação de Muaythai Tradicional do Estado do Maranhão &bull; CNPJ 25.194.198/0001-** &bull; 2026
       </footer>
     </div>
   );
 }
-

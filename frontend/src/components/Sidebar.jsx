@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { 
   LayoutDashboard, 
   UserCheck, 
@@ -121,6 +122,17 @@ export default function Sidebar({
     item.perfis.includes(perfilUsuario)
   );
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && onCloseMobile) {
+        onCloseMobile();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen, onCloseMobile]);
+
   const renderContent = () => (
     <div className="flex flex-col h-full bg-fmt-blue text-white select-none">
       {/* Topo da Sidebar: Status e Botão de Colapsar */}
@@ -143,10 +155,12 @@ export default function Sidebar({
         <button
           type="button"
           onClick={onToggleColapsar}
+          aria-label={colapsada ? 'Expandir menu lateral' : 'Recolher menu lateral'}
+          aria-expanded={!colapsada}
           title={colapsada ? 'Expandir menu lateral' : 'Recolher menu lateral'}
-          className="hidden md:inline-flex p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className="hidden md:inline-flex p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
-          {colapsada ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+          {colapsada ? <ChevronRight className="w-4 h-4" aria-hidden="true" /> : <ChevronLeft className="w-4 h-4" aria-hidden="true" />}
         </button>
       </div>
 
@@ -228,11 +242,17 @@ export default function Sidebar({
 
       {/* Versão Mobile: Drawer com Backdrop Escuro */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu de navegação"
+          className="fixed inset-0 z-50 md:hidden flex overscroll-contain"
+        >
           {/* Backdrop */}
           <div 
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
             onClick={onCloseMobile}
+            aria-hidden="true"
           />
           {/* Gaveta Lateral */}
           <div className="relative w-72 max-w-[80vw] h-full shadow-2xl z-10 flex flex-col">
