@@ -1,5 +1,6 @@
 package com.fmttema.api.controllers;
 
+import com.fmttema.api.dto.CategoriaPesoResponseDTO;
 import com.fmttema.api.dto.ChaveamentoResponseDTO;
 import com.fmttema.api.dto.ConfrontoResponseDTO;
 import com.fmttema.api.dto.EventoRequestDTO;
@@ -65,6 +66,11 @@ public class EventoController {
     @GetMapping
     public ResponseEntity<List<EventoResponseDTO>> listarEventos() {
         return ResponseEntity.ok(eventoService.listarEventos());
+    }
+
+    @GetMapping("/categorias")
+    public ResponseEntity<List<CategoriaPesoResponseDTO>> listarCategorias() {
+        return ResponseEntity.ok(eventoService.listarCategoriasPeso());
     }
 
     @GetMapping("/{id}")

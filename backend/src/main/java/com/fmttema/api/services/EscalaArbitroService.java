@@ -6,6 +6,7 @@ import com.fmttema.api.models.EscalaArbitro;
 import com.fmttema.api.models.Evento;
 import com.fmttema.api.models.PerfilAcesso;
 import com.fmttema.api.models.StatusPresencaArbitro;
+import com.fmttema.api.models.StatusUsuario;
 import com.fmttema.api.models.Usuario;
 import com.fmttema.api.repositories.EscalaArbitroRepository;
 import com.fmttema.api.repositories.EventoRepository;

@@ -1,5 +1,6 @@
 package com.fmttema.api.services;
 
+import com.fmttema.api.dto.CategoriaPesoResponseDTO;
 import com.fmttema.api.dto.EventoPublicoResponseDTO;
 import com.fmttema.api.dto.EventoRequestDTO;
 import com.fmttema.api.dto.EventoResponseDTO;
@@ -86,5 +87,15 @@ public class EventoService {
         Evento evento = eventoRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Evento não encontrado com o ID: " + id));
         return EventoResponseDTO.fromEntity(evento);
+    }
+
+    /**
+     * Lista todas as categorias oficiais de peso cadastradas para seleção na criação de eventos (US05).
+     */
+    @Transactional(readOnly = true)
+    public List<CategoriaPesoResponseDTO> listarCategoriasPeso() {
+        return categoriaPesoRepository.findAll(Sort.by(Sort.Direction.ASC, "pesoMaximo")).stream()
+                .map(CategoriaPesoResponseDTO::fromEntity)
+                .toList();
     }
 }

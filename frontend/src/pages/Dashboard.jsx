@@ -15,6 +15,7 @@ import TabelaRankingEstadual from '../components/TabelaRankingEstadual';
 import CalendarioEventosPublico from '../components/CalendarioEventosPublico';
 import ArvoreTorneio from '../components/ArvoreTorneio';
 import PainelInscricoesTorneio from '../components/PainelInscricoesTorneio';
+import ModalCriarEvento from '../components/ModalCriarEvento';
 import {
   Menu,
   ShieldCheck,
@@ -28,7 +29,10 @@ import {
   Medal,
   Layers,
   Swords,
-  Ticket
+  Ticket,
+  Plus,
+  CheckCircle2,
+  X
 } from 'lucide-react';
 
 // Mensagens e cabeçalhos customizados rigorosamente para cada nível de acesso (RBAC)
@@ -81,6 +85,15 @@ export default function Dashboard() {
 
   // Sub-aba interna para Torneios (Chaves vs Calendário)
   const [subAbaTorneios, setSubAbaTorneios] = useState('chaves');
+  const [modalCriarEventoAberto, setModalCriarEventoAberto] = useState(false);
+  const [torneiosRefreshKey, setTorneiosRefreshKey] = useState(0);
+  const [feedbackEvento, setFeedbackEvento] = useState('');
+
+  const handleSucessoCriarEvento = (novoEvento) => {
+    setFeedbackEvento(`Evento "${novoEvento?.nome || 'Oficial'}" publicado com sucesso no calendário!`);
+    setTorneiosRefreshKey((prev) => prev + 1);
+    setTimeout(() => setFeedbackEvento(''), 5000);
+  };
 
   const toggleColapsar = () => {
     setColapsada(prev => {
@@ -178,7 +191,7 @@ export default function Dashboard() {
       case 'torneios':
         return (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b border-slate-200">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-3 border-b border-slate-200">
               <div>
                 <h2 className="font-heading font-extrabold text-xl text-fmt-blue">
                   Torneios, Chaves e Calendário Oficial
@@ -190,51 +203,94 @@ export default function Dashboard() {
                 </p>
               </div>
 
-              {/* Seletor de visualização interna do Torneio */}
-              <div className="inline-flex p-1 bg-slate-100 rounded-lg border border-slate-200 text-xs font-semibold shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setSubAbaTorneios('chaves')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all cursor-pointer ${
-                    subAbaTorneios === 'chaves'
-                      ? 'bg-white text-fmt-blue shadow-sm font-bold'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <Swords className="w-3.5 h-3.5 text-fmt-red" />
-                  <span>Árvore de Chaveamento</span>
-                </button>
-                <button
-                  type="button"
-                  id="tab-inscricoes-torneios"
-                  onClick={() => setSubAbaTorneios('inscricoes')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all cursor-pointer ${
-                    subAbaTorneios === 'inscricoes'
-                      ? 'bg-white text-fmt-blue shadow-sm font-bold'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <Ticket className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Inscrições em Torneios</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSubAbaTorneios('calendario')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all cursor-pointer ${
-                    subAbaTorneios === 'calendario'
-                      ? 'bg-white text-fmt-blue shadow-sm font-bold'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  <Calendar className="w-3.5 h-3.5 text-fmt-blue" />
-                  <span>Calendário de Eventos</span>
-                </button>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                {perfil === 'ADMIN' && (
+                  <button
+                    type="button"
+                    id="btn-novo-evento"
+                    onClick={() => setModalCriarEventoAberto(true)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-fmt-red hover:bg-fmt-red-hover text-white font-heading font-bold text-xs shadow-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fmt-red focus-visible:ring-offset-1"
+                  >
+                    <Plus className="w-4 h-4" aria-hidden="true" />
+                    <span>Novo Evento</span>
+                  </button>
+                )}
+
+                {/* Seletor de visualização interna do Torneio */}
+                <div className="inline-flex p-1 bg-slate-100 rounded-lg border border-slate-200 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setSubAbaTorneios('chaves')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                      subAbaTorneios === 'chaves'
+                        ? 'bg-white text-fmt-blue shadow-sm font-bold'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <Swords className="w-3.5 h-3.5 text-fmt-red" aria-hidden="true" />
+                    <span>Árvore de Chaveamento</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="tab-inscricoes-torneios"
+                    onClick={() => setSubAbaTorneios('inscricoes')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                      subAbaTorneios === 'inscricoes'
+                        ? 'bg-white text-fmt-blue shadow-sm font-bold'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <Ticket className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                    <span>Inscrições em Torneios</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubAbaTorneios('calendario')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                      subAbaTorneios === 'calendario'
+                        ? 'bg-white text-fmt-blue shadow-sm font-bold'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <Calendar className="w-3.5 h-3.5 text-fmt-blue" aria-hidden="true" />
+                    <span>Calendário de Eventos</span>
+                  </button>
+                </div>
               </div>
             </div>
 
-            {subAbaTorneios === 'chaves' && <ArvoreTorneio />}
-            {subAbaTorneios === 'inscricoes' && <PainelInscricoesTorneio />}
-            {subAbaTorneios === 'calendario' && <CalendarioEventosPublico />}
+            {feedbackEvento && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 animate-fade-in"
+              >
+                <div className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
+                  <span>{feedbackEvento}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setFeedbackEvento('')}
+                  aria-label="Fechar aviso"
+                  className="p-1 rounded hover:bg-emerald-100 text-emerald-700 cursor-pointer"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+
+            {subAbaTorneios === 'chaves' && <ArvoreTorneio key={`chaves-${torneiosRefreshKey}`} />}
+            {subAbaTorneios === 'inscricoes' && <PainelInscricoesTorneio key={`insc-${torneiosRefreshKey}`} />}
+            {subAbaTorneios === 'calendario' && <CalendarioEventosPublico key={`cal-${torneiosRefreshKey}`} />}
+
+            {perfil === 'ADMIN' && (
+              <ModalCriarEvento
+                isOpen={modalCriarEventoAberto}
+                onClose={() => setModalCriarEventoAberto(false)}
+                onSuccess={handleSucessoCriarEvento}
+              />
+            )}
           </div>
         );
 
